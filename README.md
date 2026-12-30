@@ -6,7 +6,7 @@ StudyCircle runs as two processes that must run **simultaneously in separate ter
 
 ### Requirements
 
-- **Python 3.10 or newer** (the backend uses Python 3.10+ type syntax such as `X | None`; verified with Python 3.14.0). `requirements.txt` does not pin a Python version.
+- **Python 3.11 or newer** (verified with Python 3.14.0). `requirements.txt` does not pin a Python version.
 - **Node.js 20.19+ or 22.12+** (required by Vite 8; verified with Node.js 24.18.0 / npm 11.16.0).
 
 ### 1. Backend setup
@@ -58,10 +58,9 @@ Copy-Item .env.example .env
 
 The example values are empty (`VITE_API_BASE_URL=`, `VITE_WS_BASE_URL=`), which is the correct local setup: Vite proxies API and WebSocket requests to `http://127.0.0.1:8000`.
 
-Start the frontend in **terminal 2**:
+Start the frontend in **terminal 2** (from the `frontend/` directory you entered above):
 
 ```powershell
-cd frontend
 npm run dev
 ```
 
@@ -253,6 +252,11 @@ The repository does not include a production reverse proxy, Docker, or cloud con
 - **SQLite and persistence:** SQLite uses WAL mode; keep `chat.db` (plus its `-wal`/`-shm` files) on persistent storage and back it up. It fits local/small single-instance use, not high-concurrency production.
 - **Logs and tickets:** WebSocket tickets are passed in the query string. Avoid access logging that records query strings (for example Uvicorn access logs), and always use `wss://` in production.
 - **Health check:** `GET /health` is available for probes.
+
+## AI Tools and External Resources
+
+- **AI tools used:** the opencode CLI AI coding assistant (model: `deepseek/deepseek-v4.1-flash-1214`) was used during development to assist with implementing backend and frontend code, reviewing WebSocket reliability, and drafting documentation. 
+- **External templates, tutorials, and repositories:**
 
 ## Limitations and design decisions
 
