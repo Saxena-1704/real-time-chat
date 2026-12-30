@@ -61,6 +61,11 @@
 }
 
 @layer utilities {
+  .app-viewport {
+    height: 100vh;
+    height: 100dvh;
+  }
+
   .scrollbar-thin {
     scrollbar-width: thin;
     scrollbar-color: #d7dbe6 transparent;

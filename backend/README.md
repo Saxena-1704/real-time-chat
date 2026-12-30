@@ -58,19 +58,19 @@ python -m pip install -r backend\requirements.txt
 Copy the example environment file and generate a JWT secret:
 
 ```powershell
-Copy-Item backend\.env.example .env
+Copy-Item backend\.env.example backend\.env
 python -c "import secrets; print(secrets.token_hex(32))"
 ```
 
-Put that value into `.env` as `JWT_SECRET_KEY` (at least 32 characters; the app refuses to start without it).
+Put that value into `backend\.env` as `JWT_SECRET_KEY` (at least 32 characters; the app refuses to start without it).
 `DATABASE_URL` defaults to `sqlite:///./chat.db` (relative to the current working directory); `JWT_ALGORITHM` defaults to `HS256`; `JWT_ACCESS_TOKEN_EXPIRE_MINUTES` defaults to `30`.
-The backend reads these from the process environment; pass `--env-file` to Uvicorn if you use a `.env` file.
+The backend reads these from the process environment; pass `--env-file .env` to Uvicorn from the `backend/` directory to load `backend\.env`.
 
 Run the backend:
 
 ```powershell
 cd backend
-uvicorn app.main:app --reload --env-file ..\.env
+uvicorn app.main:app --env-file .env --reload
 ```
 
 Visit `http://127.0.0.1:8000/health` -> `{"status": "ok"}`.

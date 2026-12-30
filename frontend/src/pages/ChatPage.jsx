@@ -651,8 +651,8 @@ export default function ChatPage() {
   }
 
   const detailsPanel = isGroup ? (
-    <aside className={cn("border-line bg-white", showDetails ? "flex w-full flex-col border-t xl:w-[340px] xl:border-l xl:border-t-0" : "hidden")}>
-      <div className="flex items-center justify-between border-b border-line px-5 py-4">
+    <aside className={cn("shrink-0 border-line bg-white", showDetails ? "flex w-full flex-col border-t xl:w-[340px] xl:border-l xl:border-t-0" : "hidden")}>
+      <div className="flex shrink-0 items-center justify-between border-b border-line px-5 py-4">
         <div>
           <p className="text-sm font-semibold text-ink">Group details</p>
           <p className="mt-1 text-xs text-muted">Manage members and permissions.</p>
@@ -661,7 +661,7 @@ export default function ChatPage() {
           <X size={16} />
         </button>
       </div>
-      <div className="scrollbar-thin max-h-[50vh] overflow-y-auto p-5 xl:max-h-none xl:flex-1">
+      <div className="scrollbar-thin min-h-0 max-h-[50vh] overflow-y-auto p-5 xl:max-h-none xl:flex-1">
         {actionError ? <div className="mb-4 rounded-2xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-xs text-rose-700">{actionError}</div> : null}
         <div className="rounded-2xl border border-line bg-surface-muted/40 p-4">
           <p className="text-sm font-semibold text-ink">{conversation?.name || "Group"}</p>
@@ -756,9 +756,9 @@ export default function ChatPage() {
   const showReconnect = ["failed", "offline", "reconnecting", "disconnected"].includes(connectionStatus);
 
   return (
-    <main className="flex min-h-0 flex-1 flex-col bg-canvas/60 xl:flex-row">
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-        <div className="flex items-center justify-between gap-3 border-b border-line bg-white/85 px-4 py-4 backdrop-blur md:px-6">
+    <main className="flex min-h-0 flex-1 flex-col overflow-hidden bg-canvas/60 xl:flex-row">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
+        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-line bg-white/85 px-4 py-4 backdrop-blur md:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <Link
               to="/conversations"
@@ -815,10 +815,10 @@ export default function ChatPage() {
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-4 py-6 md:px-8">
-          <div className="mx-auto flex w-full max-w-4xl flex-col gap-4">
+        <div className="flex min-h-0 flex-1 flex-col px-4 py-6 md:px-8">
+          <div className="mx-auto flex min-h-0 w-full max-w-4xl flex-1 flex-col gap-4">
             {connectionNote ? (
-              <div className={cn("rounded-2xl border px-4 py-3 text-sm", ["failed", "offline", "auth_required"].includes(connectionStatus) ? "border-rose-200 bg-rose-50 text-rose-700" : "border-amber-200 bg-amber-50 text-amber-800")}>
+              <div className={cn("shrink-0 rounded-2xl border px-4 py-3 text-sm", ["failed", "offline", "auth_required"].includes(connectionStatus) ? "border-rose-200 bg-rose-50 text-rose-700" : "border-amber-200 bg-amber-50 text-amber-800")}>
                 {connectionNote}
               </div>
             ) : null}
@@ -831,8 +831,8 @@ export default function ChatPage() {
             ) : null}
             {detailError ? <div className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">{detailError}</div> : null}
 
-            <div className="rounded-[28px] border border-line bg-white shadow-card">
-              <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
+            <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[28px] border border-line bg-white shadow-card">
+              <div className="flex shrink-0 items-center justify-between gap-3 border-b border-line px-5 py-4">
                 <div>
                   <p className="text-sm font-semibold text-ink">Messages</p>
                   <p className="mt-1 text-xs text-muted">Messages are delivered in real time and confirmed by the server.</p>
@@ -850,7 +850,7 @@ export default function ChatPage() {
                 ) : null}
               </div>
 
-              <div className="px-5 py-5">
+              <div className="scrollbar-thin min-h-0 flex-1 overflow-y-auto px-5 py-5">
                 {messagesError ? (
                   <div className="mb-4 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
                     <p>{messagesError}</p>
@@ -913,7 +913,7 @@ export default function ChatPage() {
           </div>
         </div>
 
-        <div className="border-t border-line bg-white/90 px-4 py-4 md:px-6">
+        <div className="shrink-0 border-t border-line bg-white/90 px-4 py-4 md:px-6">
           <form onSubmit={handleComposerSubmit} className="mx-auto w-full max-w-4xl">
             {composerNotice ? (
               <div className="mb-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">{composerNotice}</div>
